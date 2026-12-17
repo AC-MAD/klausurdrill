@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo-Checkout – KlausurDrill</title>
+<meta name="description" content="Demo-Checkout für KlausurDrill – keine echte Zahlung.">
+<meta property="og:title" content="Demo-Checkout – KlausurDrill">
+<meta property="og:description" content="Demo-Checkout für KlausurDrill – keine echte Zahlung.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="assets/base.css">
+<style>:root{--accent:#4338ca;--accent-soft:#eceafd}</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="demo-banner" role="note">DEMO-CHECKOUT · Keine echte Zahlung · Es werden keine Zahlungsdaten erhoben</div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KD</span>KlausurDrill</a>
+  <nav class="main" aria-label="Hauptnavigation"><ul>
+    <li><a href="index.html#features">Funktionen</a></li>
+    <li><a href="index.html#preise">Preise</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+    <li><a href="app.html">App öffnen</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="app-main"><div class="wrap" style="max-width:820px">
+  <h1>Tarif wählen <span class="plan-pill">Demo</span></h1>
+  <p class="note">Dies ist ein <strong>Demo-Checkout</strong> zur Veranschaulichung. Es wird nichts berechnet, es gibt keine Kartenfelder und es werden keine persönlichen Daten übertragen. Der gewählte Demo-Tarif wird nur lokal in deinem Browser gespeichert.</p>
+  <form id="checkout-form" class="panel" novalidate>
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend style="font-weight:800;font-size:1.1rem;margin-bottom:.7rem">1. Tarif</legend>
+      <div class="plans">
+        <div class="plan-opt"><input type="radio" name="plan" id="p-semester" value="semester" checked><label for="p-semester"><strong>Semester-Pass</strong>7,90 € einmalig (4 Monate)<br><span class="muted">Eine ganze Klausurenphase</span></label></div>
+        <div class="plan-opt"><input type="radio" name="plan" id="p-lerngruppe" value="lerngruppe"><label for="p-lerngruppe"><strong>Lerngruppen-Pack</strong>24 € einmalig (4 Plätze)<br><span class="muted">4 Semester-Pässe für eure Lerngruppe</span></label></div>
+      </div>
+    </fieldset>
+    <h2 style="font-size:1.1rem;margin:1.4rem 0 .4rem">2. Zusammenfassung</h2>
+    <p id="summary" aria-live="polite" style="font-weight:700"></p>
+    <p class="muted" style="font-size:.9rem">Zahlungsart: <em>entfällt in der Demo</em></p>
+    <label style="display:flex;gap:.55rem;align-items:flex-start;font-weight:500;margin:1rem 0"><input type="checkbox" id="ack" style="margin-top:.3rem"> Mir ist klar, dass dies nur eine Demo ist und kein Vertrag zustande kommt.</label>
+    <p id="form-error" class="neg" role="alert" style="min-height:1.2em"></p>
+    <button class="btn" type="submit">Demo-Kauf abschließen</button>
+    <a class="btn ghost" href="index.html#preise">Zurück zu den Preisen</a>
+  </form>
+  <section id="success" class="panel success" hidden>
+    <div class="big" aria-hidden="true">✅</div>
+    <h2 tabindex="-1">Demo erfolgreich!</h2>
+    <p>Du hast den Tarif <strong id="success-plan"></strong> im Demo-Modus gewählt.<br>Demo-Referenz: <code id="demo-ref"></code></p>
+    <p class="muted">Es wurde nichts bezahlt und nichts gebucht. In der App wird der Demo-Tarif angezeigt.</p>
+    <p><a class="btn" href="app.html">Zur App</a> <button class="btn secondary" type="button" id="reset-plan">Demo-Tarif zurücksetzen</button></p>
+  </section>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 KlausurDrill · Alle Rechte vorbehalten</span>
+  <span>Unabhängiges Projekt, kein offizielles Angebot der DHBW · Impressum: [PLATZHALTER] · Datenschutz: Daten bleiben lokal im Browser</span>
+</div></footer>
+<script>window.CHECKOUT_CONFIG={"storageKey":"klausurdrill.plan","plans":[{"id":"semester","name":"Semester-Pass","priceLabel":"7,90 € einmalig (4 Monate)"},{"id":"lerngruppe","name":"Lerngruppen-Pack","priceLabel":"24 € einmalig (4 Plätze)"}]};</script>
+<script src="assets/checkout.js"></script>
+</body>
+</html>

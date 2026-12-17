@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KlausurDrill – App</title>
+<meta name="description" content="KlausurDrill: Eigene Altklausuren lokal auswerten, wiederkehrende Themen erkennen und gezielt drillen.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--accent:#4338ca;--accent-soft:#eceafd}
+.drop{border:2px dashed #b9bfe9;border-radius:14px;padding:1.4rem;text-align:center;background:#fafaff}
+.drop.over{background:var(--accent-soft);border-color:var(--accent)}
+.heat{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr auto;gap:.45rem .8rem;align-items:center}
+.heat .b{height:16px;border-radius:999px;background:var(--line);overflow:hidden}.heat .b span{display:block;height:100%;background:var(--accent)}
+.freq{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:.12rem .55rem;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.freq.hot{background:#fde8e7;color:#9f1c13}
+.m{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:.1rem .5rem;background:var(--bg);color:var(--muted);white-space:nowrap}
+.m.m0{background:#fdeceb;color:#9f1c13}.m.m1{background:#fff4e0;color:#7a4500}.m.m2{background:#eef6ff;color:#1d4ed8}.m.m3{background:#e8f6ee;color:#05603a}
+.qcard{font-size:1.15rem;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:.6rem 0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.2rem;padding:.3rem .8rem;border-radius:10px;background:var(--accent-soft)}
+.timer.low{background:#fde8e7;color:var(--danger)}
+.qrow{border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-bottom:.6rem;background:#fff}
+.print-only{display:none}
+@media print{.print-only{display:block}.tabs,[role=tabpanel]:not(#view-sheet){display:none!important}#view-sheet{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KD</span>KlausurDrill</a>
+  <nav class="main" aria-label="Hauptnavigation"><ul>
+    <li><a href="index.html">Start</a></li>
+    <li><a href="app.html" aria-current="page">App</a></li>
+    <li><a href="checkout.html">Preise</a></li>
+  </ul></nav>
+  <span class="plan-pill" id="plan-pill">Plan: Free</span>
+</div></header>
+
+<main id="main" class="app-main"><div class="wrap">
+  <h1 class="sr-only">KlausurDrill App</h1>
+  <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+  <div class="panel no-print">
+    <div class="row" style="align-items:end">
+      <div class="field" style="flex:2 1 240px"><label for="mod-select">Modul</label><select id="mod-select"></select></div>
+      <form id="mod-form" class="row" style="flex:3 1 320px;align-items:end;margin:0">
+        <div class="field"><label for="mod-name">Neues Modul</label><input id="mod-name" maxlength="80" placeholder="z. B. Kosten- und Leistungsrechnung"></div>
+        <div class="field" style="flex:0 0 auto"><button class="btn" type="submit">Anlegen</button></div>
+      </form>
+    </div>
+    <p class="muted" style="margin:0;font-size:.9rem">Deine PDFs werden nur in diesem Browser gelesen – sie werden nicht hochgeladen, geteilt oder gespeichert, nur der erkannte Text bleibt lokal (localStorage).</p>
+  </div>
+
+  <div class="tabs no-print" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="tab-import" aria-controls="view-import" aria-selected="true">1. Altklausuren</button>
+    <button role="tab" id="tab-freq" aria-controls="view-freq" aria-selected="false" tabindex="-1">2. Häufigkeit</button>
+    <button role="tab" id="tab-drill" aria-controls="view-drill" aria-selected="false" tabindex="-1">3. Drill</button>
+    <button role="tab" id="tab-mock" aria-controls="view-mock" aria-selected="false" tabindex="-1">4. Simulation</button>
+    <button role="tab" id="tab-sheet" aria-controls="view-sheet" aria-selected="false" tabindex="-1">5. Spickzettel</button>
+    <button role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" tabindex="-1">Daten</button>
+  </div>
+
+  <!-- 1. Import -->
+  <section id="view-import" role="tabpanel" aria-labelledby="tab-import">
+    <div class="app-grid">
+      <div class="panel">
+        <h2>Altklausur hinzufügen</h2>
+        <div class="drop" id="drop">
+          <p style="margin:.2rem 0 .8rem"><strong>PDFs hierher ziehen</strong> oder auswählen (mehrere möglich)</p>
+          <label class="btn" for="pdf-input" style="margin:0">PDF auswählen<input id="pdf-input" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple class="sr-only"></label>
+          <p class="muted" style="font-size:.85rem;margin:.8rem 0 0">Gescannte PDFs ohne Textebene können nicht gelesen werden – dann Text unten einfügen.</p>
+        </div>
+        <form id="text-form" style="margin-top:1rem" novalidate>
+          <div class="field"><label for="ex-label">Bezeichnung</label><input id="ex-label" maxlength="60" placeholder="z. B. WS 2024/25"></div>
+          <div class="field"><label for="ex-text">… oder Klausurtext einfügen</label><textarea id="ex-text" rows="6" placeholder="Aufgabe 1 (10 Punkte)&#10;Erläutern Sie …"></textarea></div>
+          <p id="ex-error" class="neg" role="alert" style="min-height:1.2em;margin:.2rem 0"></p>
+          <button class="btn secondary" type="submit">Text übernehmen</button>
+        </form>
+        <p class="muted" style="font-size:.85rem">Nutze nur Material, das du verwenden darfst. KlausurDrill veröffentlicht nichts.</p>
+      </div>
+      <div class="panel">
+        <h2>Klausuren im Modul</h2>
+        <div id="exam-list"></div>
+      </div>
+    </div>
+    <section class="panel" aria-labelledby="h-qs">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 id="h-qs" style="margin:0">Erkannte Fragen</h2><span class="muted" id="q-count"></span></div>
+      <p class="muted" style="font-size:.9rem">Automatisch erkannt anhand von „Aufgabe 1“, „Frage 2“, „3.“ usw. Prüfe die Fragen, ergänze bei Bedarf ein Thema und deine Musterlösung in Stichpunkten.</p>
+      <div id="q-list"></div>
+    </section>
+  </section>
+
+  <!-- 2. Häufigkeit -->
+  <section id="view-freq" role="tabpanel" aria-labelledby="tab-freq" hidden>
+    <div class="panel"><h2>Themen-Häufigkeit</h2><div id="heat"></div></div>
+    <div class="panel"><h2>Top 10 wiederkehrende Fragen</h2><ol id="top-q" style="padding-left:1.3rem"></ol></div>
+  </section>
+
+  <!-- 3. Drill -->
+  <section id="view-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+    <div class="panel">
+      <div id="drill-setup">
+        <h2>Active-Recall-Drill</h2>
+        <p class="muted">Frage lesen, Antwort im Kopf (oder auf Papier) formulieren, dann aufdecken und ehrlich bewerten. Häufige Fragen kommen zuerst.</p>
+        <fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend style="font-weight:600;margin-bottom:.3rem">Umfang</legend>
+          <label style="display:inline-flex;gap:.4rem;margin-right:1rem;font-weight:500"><input type="radio" name="dmode" value="all" checked> Alle Fragen</label>
+          <label style="display:inline-flex;gap:.4rem;margin-right:1rem;font-weight:500"><input type="radio" name="dmode" value="weak"> Nur Schwachstellen</label>
+          <label style="display:inline-flex;gap:.4rem;font-weight:500"><input type="radio" name="dmode" value="unique"> Eine Frage pro Thema-Cluster</label>
+        </fieldset>
+        <p id="drill-info" class="muted"></p>
+        <button class="btn" type="button" id="drill-start">Drill starten</button>
+      </div>
+      <div id="drill-run" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center"><strong id="drill-pos"></strong><button class="btn small ghost" type="button" id="drill-stop">Beenden</button></div>
+        <div class="qcard" id="drill-q" tabindex="-1"></div>
+        <div id="drill-answer" hidden></div>
+        <div class="row" id="drill-actions"></div>
+      </div>
+      <div id="drill-done" hidden></div>
+    </div>
+  </section>
+
+  <!-- 4. Simulation -->
+  <section id="view-mock" role="tabpanel" aria-labelledby="tab-mock" hidden>
+    <div class="panel">
+      <form id="mock-setup">
+        <h2>Prüfungssimulation</h2>
+        <p class="muted">Die häufigsten Fragen unter Zeitdruck. Danach bewertest du jede Antwort selbst mit deiner Musterlösung – es gibt keine KI-Bewertung.</p>
+        <div class="row">
+          <div class="field" style="flex:0 1 180px"><label for="mock-n">Anzahl Fragen</label><input id="mock-n" type="number" min="1" max="50" value="5"></div>
+          <div class="field" style="flex:0 1 180px"><label for="mock-min">Minuten</label><input id="mock-min" type="number" min="1" max="240" value="20"></div>
+        </div>
+        <button class="btn" type="submit">Simulation starten</button>
+      </form>
+      <div id="mock-run" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Simulation</h2><span class="timer" id="mock-timer" aria-label="Verbleibende Zeit"></span></div>
+        <div id="mock-qs"></div>
+        <button class="btn" type="button" id="mock-submit">Abgeben &amp; selbst bewerten</button>
+      </div>
+      <div id="mock-review" hidden></div>
+    </div>
+    <div class="panel"><h2>Verlauf</h2><div id="sessions" class="table-scroll"></div></div>
+  </section>
+
+  <!-- 5. Spickzettel -->
+  <section id="view-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+    <div class="panel">
+      <div class="row no-print" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Spickzettel-Zusammenfassung</h2><button class="btn secondary" type="button" id="btn-print">Drucken / PDF</button></div>
+      <div id="sheet"></div>
+    </div>
+  </section>
+
+  <!-- Daten -->
+  <section id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    <div class="panel">
+      <h2>Daten</h2>
+      <div class="row">
+        <button class="btn secondary" type="button" id="btn-sample">Fiktives Beispielmodul laden</button>
+        <button class="btn secondary" type="button" id="btn-json">Backup (JSON)</button>
+        <label class="btn secondary" for="import-json" style="margin:0">Backup laden<input id="import-json" type="file" accept=".json,application/json" class="sr-only"></label>
+        <button class="btn danger" type="button" id="btn-del-mod">Aktuelles Modul löschen</button>
+        <button class="btn danger" type="button" id="btn-clear">Alles löschen</button>
+      </div>
+      <p class="muted" style="font-size:.9rem">Alles bleibt lokal in deinem Browser. Das Beispielmodul enthält nur selbst formulierte, fiktive Fragen – kein echtes Prüfungsmaterial.</p>
+    </div>
+  </section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 KlausurDrill · Alle Rechte vorbehalten · Unabhängiges Projekt, kein offizielles Angebot der DHBW</span>
+  <span><a href="index.html#faq">FAQ</a> · Impressum: [PLATZHALTER] · PDF-Verarbeitung: pdf.js (Apache-2.0)</span>
+</div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="logic.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
