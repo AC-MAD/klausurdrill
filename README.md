@@ -1,21 +1,21 @@
-# KlausurDrill – Lerne, was wirklich drankommt
+# KlausurDrill – Altklausuren auswerten und gezielt üben (Prototyp)
 
 KlausurDrill: Eigene Altklausuren als PDF lokal im Browser auswerten, wiederkehrende Themen und Fragen erkennen und mit Active-Recall-Drills, Prüfungssimulation und Schwachstellen-Modus gezielt üben. Ohne Upload, ohne KI.
 
-> **Hinweis:** Unabhängiges Projekt, kein offizielles Angebot der DHBW.
+> **Hinweis:** Prototyp. Unabhängiges Projekt, kein offizielles Angebot einer Hochschule. Alle Seiten sind per `noindex` von Suchmaschinen ausgeschlossen, solange Impressum und Datenschutz Entwürfe sind.
 
 **Live:** https://www.chouifi.com/klausurdrill/ · **App:** [app.html](https://www.chouifi.com/klausurdrill/app.html) · **Demo-Checkout:** [checkout.html](https://www.chouifi.com/klausurdrill/checkout.html)
 
 ## Funktionen
 
 - **PDFs lokal auslesen** – Mehrere Altklausuren per Drag & Drop. Der Text wird direkt im Browser gelesen (pdf.js) – nichts wird hochgeladen.
-- **Sofort sehen, was zählt** – Themen-Häufigkeit: „Break-even-Point – in 3 von 3 Klausuren“. Ähnliche Fragen aus verschiedenen Klausuren werden zusammengefasst.
+- **Häufigkeit auf einen Blick** – Themen-Häufigkeit, z. B. „Break-even-Point – in 3 von 3 Klausuren“ (fiktives Beispiel). Ähnliche Fragen aus verschiedenen Klausuren werden zusammengefasst.
 - **Active-Recall-Drill** – Frage lesen, Antwort formulieren, aufdecken, ehrlich bewerten: Gewusst / Unsicher / Nicht gewusst.
 - **Schwachstellen-Modus** – Nur die Fragen wiederholen, die noch nicht sitzen – häufige Themen zuerst.
 - **Prüfungssimulation** – Die häufigsten Fragen mit Timer, danach Selbstbewertung mit deiner Musterlösung. Keine KI-Bewertung.
 - **Spickzettel-Export** – Druckbare Zusammenfassung nach Themen mit deinen Stichpunkten – als PDF speichern.
 
-## Preise
+## Preise (geplant)
 
 | Tarif | Preis | Enthalten |
 |---|---|---|
@@ -71,6 +71,7 @@ Laut Preisplan: 1 Modul, bis zu 3 PDFs, vollständiger Häufigkeits-Report, 10 D
 | `app.html`, `app.js` | Die App |
 | `logic.js` | Reine Rechen-/Bewertungslogik (Browser + Node) |
 | `checkout.html` | Demo-Checkout |
+| `impressum.html`, `datenschutz.html` | Rechtliche Seiten – **ENTWURF** mit Platzhaltern |
 | `tests/logic.test.js` | Unit-Tests der Logik |
 
 ### Lokal starten & testen
@@ -85,7 +86,8 @@ node tests/logic.test.js
 
 ## Rechtliches
 
-- Impressum: [PLATZHALTER]
+- Impressum: `impressum.html` – **ENTWURF**, Platzhalter müssen vor Veröffentlichung ausgefüllt werden
+- Datenschutz: `datenschutz.html` – **ENTWURF**, vor Veröffentlichung prüfen lassen
 - Alle Beispieldaten sind fiktiv. Es gibt keine echten Kund:innen, Bewertungen oder Ergebnisse.
 
 ## Lizenz

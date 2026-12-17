@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KlausurDrill – Lerne, was wirklich drankommt</title>
+<meta name="robots" content="noindex, nofollow">
+<title>KlausurDrill – Altklausuren auswerten und gezielt üben (Prototyp)</title>
 <meta name="description" content="KlausurDrill: Eigene Altklausuren als PDF lokal im Browser auswerten, wiederkehrende Themen und Fragen erkennen und mit Active-Recall-Drills, Prüfungssimulation und Schwachstellen-Modus gezielt üben. Ohne Upload, ohne KI.">
-<meta property="og:title" content="KlausurDrill – Lerne, was wirklich drankommt">
+<meta property="og:title" content="KlausurDrill – Altklausuren auswerten und gezielt üben (Prototyp)">
 <meta property="og:description" content="KlausurDrill: Eigene Altklausuren als PDF lokal im Browser auswerten, wiederkehrende Themen und Fragen erkennen und mit Active-Recall-Drills, Prüfungssimulation und Schwachstellen-Modus gezielt üben. Ohne Upload, ohne KI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 <link rel="stylesheet" href="assets/base.css">
@@ -25,9 +26,9 @@
 <main id="main">
 <section class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Für dual Studierende – DHBW, HWG &amp; Co.</span>
-    <h1>Schluss mit Altklausuren-Chaos – lerne genau das, was wirklich drankommt.</h1>
-    <p class="lead">Zieh deine Altklausuren-PDFs rein und sieh in Sekunden, welche Themen in wie vielen Klausuren vorkamen. Dann drillst du die häufigsten Fragen aktiv – und wiederholst gezielt nur deine Schwachstellen.</p>
+    <span class="eyebrow">Prototyp · Für Studierende mit eigenen Altklausuren</span>
+    <h1>Altklausuren auswerten – und üben, was dort häufig vorkam.</h1>
+    <p class="lead">Zieh deine Altklausuren-PDFs rein und sieh, welche Themen in wie vielen deiner Klausuren vorkamen. Das zeigt Muster in der Vergangenheit – keine Garantie für die nächste Klausur. Dann drillst du die häufigsten Fragen aktiv – und wiederholst gezielt nur deine Schwachstellen.</p>
     <div class="cta">
       <a class="btn" href="app.html">App kostenlos öffnen</a>
       <a class="btn secondary" href="#preise">Preise ansehen</a>
@@ -48,7 +49,7 @@
   <p class="sub">Aktiv üben statt passiv lesen – und deine Dateien bleiben bei dir.</p>
   <div class="grid">
     <article class="card"><div class="icon" aria-hidden="true">📄</div><h3>PDFs lokal auslesen</h3><p>Mehrere Altklausuren per Drag &amp; Drop. Der Text wird direkt im Browser gelesen (pdf.js) – nichts wird hochgeladen.</p></article>
-    <article class="card"><div class="icon" aria-hidden="true">📊</div><h3>Sofort sehen, was zählt</h3><p>Themen-Häufigkeit: „Break-even-Point – in 3 von 3 Klausuren“. Ähnliche Fragen aus verschiedenen Klausuren werden zusammengefasst.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">📊</div><h3>Häufigkeit auf einen Blick</h3><p>Themen-Häufigkeit, z. B. „Break-even-Point – in 3 von 3 Klausuren“ (fiktives Beispiel). Ähnliche Fragen aus verschiedenen Klausuren werden zusammengefasst.</p></article>
     <article class="card"><div class="icon" aria-hidden="true">🧠</div><h3>Active-Recall-Drill</h3><p>Frage lesen, Antwort formulieren, aufdecken, ehrlich bewerten: Gewusst / Unsicher / Nicht gewusst.</p></article>
     <article class="card"><div class="icon" aria-hidden="true">🎯</div><h3>Schwachstellen-Modus</h3><p>Nur die Fragen wiederholen, die noch nicht sitzen – häufige Themen zuerst.</p></article>
     <article class="card"><div class="icon" aria-hidden="true">⏱️</div><h3>Prüfungssimulation</h3><p>Die häufigsten Fragen mit Timer, danach Selbstbewertung mit deiner Musterlösung. Keine KI-Bewertung.</p></article>
@@ -67,18 +68,17 @@
 
 <section class="block" id="preise"><div class="wrap">
   <h2>Preise</h2>
-  <p class="sub">Einmal zahlen, kein Abo. Hinweis: Dies ist ein Produkt-Prototyp – der Checkout ist eine Demo, es findet keine echte Zahlung statt.</p>
+  <p class="sub">Geplantes Preismodell (einmal zahlen, kein Abo). Hinweis: Dies ist ein Produkt-Prototyp – aktuell kann nichts gekauft werden, der Checkout ist eine Demo ohne Zahlung, und alle Funktionen sind frei nutzbar.</p>
   <div class="grid">
     <article class="card price" aria-labelledby="plan-free">
       
       <h3 id="plan-free">Free</h3>
       <div class="amount">0 € <small>kostenlos</small></div>
-      <p>Der Aha-Moment in 60 Sekunden</p>
+      <p>Zum Ausprobieren</p>
       <ul><li>1 Modul (bis zu 3 PDFs)</li><li>Vollständiger Häufigkeits-Report</li><li>10 Drill-Fragen</li></ul>
       <a class="btn secondary" href="app.html">Kostenlos starten</a>
     </article>
     <article class="card price featured" aria-labelledby="plan-semester">
-      <span class="badge">Beliebt</span>
       <h3 id="plan-semester">Semester-Pass</h3>
       <div class="amount">7,90 € <small>einmalig (4 Monate)</small></div>
       <p>Eine ganze Klausurenphase</p>
@@ -102,12 +102,12 @@
   <details><summary>Benutzt KlausurDrill KI?</summary><p>Nein. Fragen werden anhand typischer Marker („Aufgabe 1“, „Frage 2“, „3.“) erkannt, Themen über gemeinsame Fachbegriffe gezählt. Bewertet wird durch dich selbst mit deiner Musterlösung – nachvollziehbar und ohne KI.</p></details>
   <details><summary>Funktioniert das bei Rechen- oder BWL-Klausuren?</summary><p>Ja, solange die PDF eine Textebene hat. Bei gescannten oder handschriftlichen Klausuren kannst du den Text manuell einfügen; Formeln und Grafiken werden nicht ausgewertet.</p></details>
   <details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Geplant ist ein einmaliger Semester-Pass für eine Klausurenphase. Aktuell ist KlausurDrill ein Prototyp: Der Checkout ist eine klar gekennzeichnete Demo ohne Zahlung, in der Demo sind alle Funktionen freigeschaltet.</p></details>
-  <details><summary>Ist das ein offizielles Tool der DHBW?</summary><p>Nein. KlausurDrill ist ein unabhängiges Projekt und steht in keiner Verbindung zur Dualen Hochschule Baden-Württemberg.</p></details>
+  <details><summary>Ist das ein offizielles Tool einer Hochschule?</summary><p>Nein. KlausurDrill ist ein unabhängiges Projekt und steht in keiner Verbindung zu einer Hochschule (z. B. DHBW oder HWG).</p></details>
 </div></section>
 </main>
 <footer class="site"><div class="wrap">
   <span>© 2026 KlausurDrill · Alle Rechte vorbehalten</span>
-  <span>Unabhängiges Projekt, kein offizielles Angebot der DHBW · Impressum: [PLATZHALTER] · Datenschutz: Daten bleiben lokal im Browser</span>
+  <span>Unabhängiges Projekt, kein offizielles Angebot einer Hochschule · <a href="impressum.html">Impressum (Entwurf)</a> · <a href="datenschutz.html">Datenschutz (Entwurf)</a></span>
 </div></footer>
 </body>
 </html>
